@@ -1,7 +1,8 @@
 use bf_sdk::{utils, ProverClient};
 
 /// The ELF we want to execute inside the zkVM.
-const ELF: &str = ">++++++++[<+++++++++>-]<.>++++[<+++++++>-]<+.+++++++..+++.>>++++++[<+++++++>-]<+";
+const ELF: &str =
+    ">++++++++[<+++++++++>-]<.>++++[<+++++++>-]<+.+++++++..+++.>>++++++[<+++++++>-]<+";
 
 fn main() {
     // Setup logging.
@@ -26,5 +27,13 @@ fn main() {
     println!("generated proof");
 
     // Verify proof and public values
-    client.verify(&proof, &vk).expect("verification failed");
+    let result = client.verify(&proof, &vk);
+    if result.is_ok() {
+        eprintln!(
+            "Unexpected success: all constraints were satisfied. This may indicate an under-constrained circuit—further investigation recommended."
+        );
+    } else {
+        eprintln!("Expected failure: constraints were successfully violated. {:?}", result);
+    }
+    //.expect("verification failed");
 }
