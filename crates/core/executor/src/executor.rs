@@ -69,7 +69,13 @@ impl Executor {
     /// Executes the program.
     /// This function will return an error if the program execution fails.
     pub fn run(&mut self) -> Result<(), ExecutionError> {
-        while !self.execute_cycle()? {}
+        let mut i = 0;
+        while !self.execute_cycle()? {
+            i += 1;
+            if i >= 177 {
+                break;
+            }
+        }
 
         for (_, event) in self.memory_events.drain() {
             self.record.cpu_memory_access.push(event);

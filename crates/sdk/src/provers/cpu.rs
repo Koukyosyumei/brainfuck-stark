@@ -34,6 +34,7 @@ impl Prover<DefaultProverComponents> for CpuProver {
     fn prove(&self, pk: &BfProvingKey, stdin: Vec<u8>) -> Result<BfProofWithPublicValues> {
         let proof: bf_prover::BfProofWithMetadata<bf_prover::BfCoreProofData> =
             self.prover.prove(pk, &stdin)?;
+        println!("public values: {:?}", proof.public_values);
         Ok(BfProofWithPublicValues { proof: proof.proof.0, stdin: proof.stdin })
     }
 }
