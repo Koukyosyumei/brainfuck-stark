@@ -72,7 +72,7 @@ impl Executor {
         let mut i = 0;
         while !self.execute_cycle()? {
             i += 1;
-            if i >= 177 {
+            if i >= 178 {
                 break;
             }
         }
